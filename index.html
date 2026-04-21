@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<title>Sonakshi Banik - Baby Photo Gallery</title>
+<meta name="description" content="Beautiful photos of baby girl Sonakshi Banik">
+<meta name="keywords" content="Sonakshi Banik, baby photos, Sonakshi gallery">
+
+<style>
+body {
+    font-family: Arial;
+    background: #ffe6f0;
+    text-align: center;
+    margin: 0;
+}
+header {
+    background: #ff4da6;
+    color: white;
+    padding: 20px;
+    font-size: 30px;
+}
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.gallery img {
+    width: 220px;
+    height: 220px;
+    margin: 10px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+.upload {
+    margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🌸 Sonakshi Banik 🌸
+</header>
+
+<h2>My Baby Photo Gallery</h2>
+
+<div class="upload">
+<input type="file" id="upload" multiple accept="image/*">
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<script>
+const upload = document.getElementById("upload");
+const gallery = document.getElementById("gallery");
+
+upload.addEventListener("change", function() {
+    gallery.innerHTML = "";
+    Array.from(upload.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            gallery.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    });
+});
+</script>
+
+</body>
+</html>
